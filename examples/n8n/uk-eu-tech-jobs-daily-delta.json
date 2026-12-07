@@ -1,0 +1,41 @@
+{
+    "name": "UK & EU Tech Jobs Intelligence — Daily Delta Pipeline",
+    "nodes": [
+        {
+            "parameters": {
+                "rule": {
+                    "interval": [{ "field": "days", "daysInterval": 1, "triggerAtHour": 8 }]
+                }
+            },
+            "id": "schedule-trigger",
+            "name": "Daily 08:00 Trigger",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.2,
+            "position": [240, 300]
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://api.apify.com/v2/acts/Northfield_Software~uk-eu-tech-jobs-intelligence/run-sync-get-dataset-items",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpHeaderAuth",
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "{\n  \"sources\": [\"stepstone\", \"builtin\", \"remoteok\"],\n  \"query\": \"platform engineer\",\n  \"deduplicateCrossBoard\": true,\n  \"onlyNewJobs\": true,\n  \"stateStoreName\": \"n8n-uk-eu-tech-state\",\n  \"maxJobs\": 100\n}",
+                "options": { "timeout": 300000 }
+            },
+            "id": "apify-call",
+            "name": "Run UK & EU Tech Jobs Intelligence",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [500, 300]
+        }
+    ],
+    "connections": {
+        "Daily 08:00 Trigger": {
+            "main": [[{ "node": "Run UK & EU Tech Jobs Intelligence", "type": "main", "index": 0 }]]
+        }
+    },
+    "active": false,
+    "settings": { "executionOrder": "v1" }
+}

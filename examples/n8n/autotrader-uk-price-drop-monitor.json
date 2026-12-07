@@ -1,0 +1,41 @@
+{
+    "name": "AutoTrader UK — Daily Price-Drop & New Stock Monitor",
+    "nodes": [
+        {
+            "parameters": {
+                "rule": {
+                    "interval": [{ "field": "days", "daysInterval": 1, "triggerAtHour": 9 }]
+                }
+            },
+            "id": "schedule-trigger",
+            "name": "Daily 09:00 Trigger",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.2,
+            "position": [240, 300]
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://api.apify.com/v2/acts/Northfield_Software~autotrader-uk-vehicle-intelligence/run-sync-get-dataset-items",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpHeaderAuth",
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "{\n  \"postcode\": \"SW1A 1AA\",\n  \"radiusMiles\": 25,\n  \"make\": \"BMW\",\n  \"onlyNewListings\": true,\n  \"stateStoreName\": \"n8n-autotrader-bmw-state\",\n  \"enrichVehicleDetails\": true,\n  \"maxVehicles\": 50\n}",
+                "options": { "timeout": 300000 }
+            },
+            "id": "apify-call",
+            "name": "Run AutoTrader UK Scraper",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [500, 300]
+        }
+    ],
+    "connections": {
+        "Daily 09:00 Trigger": {
+            "main": [[{ "node": "Run AutoTrader UK Scraper", "type": "main", "index": 0 }]]
+        }
+    },
+    "active": false,
+    "settings": { "executionOrder": "v1" }
+}

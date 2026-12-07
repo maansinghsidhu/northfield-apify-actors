@@ -1,0 +1,41 @@
+{
+    "name": "Multi-ATS Jobs Aggregator — Daily Delta Hiring Alerts",
+    "nodes": [
+        {
+            "parameters": {
+                "rule": {
+                    "interval": [{ "field": "days", "daysInterval": 1, "triggerAtHour": 8 }]
+                }
+            },
+            "id": "schedule-trigger",
+            "name": "Daily 08:00 Trigger",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.2,
+            "position": [240, 300]
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://api.apify.com/v2/acts/Northfield_Software~multi-ats-jobs-aggregator/run-sync-get-dataset-items",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpHeaderAuth",
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "{\n  \"preset\": \"ai-startups\",\n  \"query\": \"staff engineer\",\n  \"onlyNewJobs\": true,\n  \"stateStoreName\": \"n8n-multi-ats-daily-state\",\n  \"maxItems\": 100\n}",
+                "options": { "timeout": 300000 }
+            },
+            "id": "apify-call",
+            "name": "Run Multi-ATS Jobs Aggregator",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [500, 300]
+        }
+    ],
+    "connections": {
+        "Daily 08:00 Trigger": {
+            "main": [[{ "node": "Run Multi-ATS Jobs Aggregator", "type": "main", "index": 0 }]]
+        }
+    },
+    "active": false,
+    "settings": { "executionOrder": "v1" }
+}

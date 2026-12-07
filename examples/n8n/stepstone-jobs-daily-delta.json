@@ -1,0 +1,41 @@
+{
+    "name": "StepStone Jobs Scraper (DE/AT/BE) — Daily Delta Monitor",
+    "nodes": [
+        {
+            "parameters": {
+                "rule": {
+                    "interval": [{ "field": "days", "daysInterval": 1, "triggerAtHour": 8 }]
+                }
+            },
+            "id": "schedule-trigger",
+            "name": "Daily 08:00 Trigger",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.2,
+            "position": [240, 300]
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://api.apify.com/v2/acts/Northfield_Software~stepstone-jobs-scraper/run-sync-get-dataset-items",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpHeaderAuth",
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "{\n  \"country\": \"de\",\n  \"query\": \"software engineer\",\n  \"location\": \"Berlin\",\n  \"radiusKm\": 30,\n  \"deltaMode\": true,\n  \"stateStoreName\": \"n8n-stepstone-de-state\",\n  \"maxItems\": 100,\n  \"includeDetails\": true\n}",
+                "options": { "timeout": 300000 }
+            },
+            "id": "apify-call",
+            "name": "Run StepStone Jobs Scraper",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [500, 300]
+        }
+    ],
+    "connections": {
+        "Daily 08:00 Trigger": {
+            "main": [[{ "node": "Run StepStone Jobs Scraper", "type": "main", "index": 0 }]]
+        }
+    },
+    "active": false,
+    "settings": { "executionOrder": "v1" }
+}
