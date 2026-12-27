@@ -31,7 +31,17 @@ Production-ready **MCP Server configs**, **Agent Skills (`SKILL.md`)**, **Node.j
 
 ## 1-Command MCP & AI-Agent Skill Setup (Claude Code, Cursor, Windsurf, Antigravity)
 
-Connect all 9 public Actors directly to your AI coding agent via [Apify's official MCP server](https://github.com/apify/actors-mcp-server) using [`./mcp.json`](./mcp.json) or [`./SKILL.md`](./SKILL.md):
+Install our official Agent Skills via [`skills.sh`](https://skills.sh):
+
+```bash
+npx skills add maansinghsidhu/northfield-apify-actors
+```
+
+Or connect directly to Northfield Software's **no-auth Streamable HTTP MCP server**:
+- **Remote MCP Endpoint:** `https://northfieldsoftware.co.uk/mcp` (alias: `https://northfieldsoftware.co.uk/api/mcp`)
+- **A2A Agent Card:** `https://northfieldsoftware.co.uk/.well-known/agent-card.json`
+
+Connect all 9 public Apify Actors directly to your AI coding agent via [Apify's official MCP server](https://github.com/apify/actors-mcp-server) using [`./mcp.json`](./mcp.json) or [`./SKILL.md`](./SKILL.md):
 
 ```bash
 # Claude Code 1-command install (requires APIFY_TOKEN)
