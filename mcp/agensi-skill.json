@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "name": "northfield-apify-intelligence",
+  "displayName": "Northfield Intelligence & Compliance MCP Suite",
+  "publisher": {
+    "name": "NORTHFIELD SOFTWARE LTD",
+    "companyNumber": "17612178",
+    "website": "https://northfieldsoftware.co.uk",
+    "apifyPublisher": "https://apify.com/northfield_software",
+    "github": "https://github.com/maansinghsidhu/northfield-apify-actors"
+  },
+  "description": "9 Pay-Per-Event Apify Store Actors exposed via official MCP (@apify/actors-mcp-server) for UK/EU tech jobs, 619+ ATS career feeds, UK & Poland property yields, AutoTrader UK valuations, Docling PDF-to-RAG Markdown extraction, US court citations, and WCAG 2.2 AA / EAA accessibility audits.",
+  "entrySkill": "./SKILL.md",
+  "mcpConfig": "./mcp.json",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "apify",
+    "ai-agents",
+    "rag",
+    "docling",
+    "wcag",
+    "eaa",
+    "proptech",
+    "legaltech",
+    "jobs-intelligence"
+  ],
+  "actors": [
+    "northfield_software/uk-eu-tech-jobs-intelligence",
+    "northfield_software/multi-ats-jobs-aggregator",
+    "northfield_software/stepstone-jobs-scraper",
+    "northfield_software/uk-property-rental-intelligence",
+    "northfield_software/otodom-property-scraper",
+    "northfield_software/autotrader-uk-vehicle-intelligence",
+    "northfield_software/docling-rag-document-extractor",
+    "northfield_software/us-court-opinions-citation-intelligence",
+    "northfield_software/eaa-wcag-accessibility-crawler"
+  ]
+}

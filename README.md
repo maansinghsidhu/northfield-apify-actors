@@ -1,18 +1,19 @@
 # Northfield Software — Apify Intelligence Actors & Starter Kits
 
 [![Apify Store](https://img.shields.io/badge/Apify%20Store-Northfield__Software-00C261?style=for-the-badge&logo=apify&logoColor=white)](https://apify.com/northfield_software)
+[![MCP Ready](https://img.shields.io/badge/MCP-9%20Public%20Actors-38BDF8?style=for-the-badge)](./mcp.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](./examples/nodejs)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](./examples/python)
 [![n8n](https://img.shields.io/badge/n8n-Workflows-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)](./examples/n8n)
 
-Production-ready **Node.js**, **Python**, and **n8n** starter kits for calling [Northfield Software's published Apify Actors](https://apify.com/northfield_software) — covering **live ATS career boards**, **European & UK tech jobs**, **UK used car valuations**, and **UK residential & HMO rental yields**.
+Production-ready **MCP Server configs**, **Agent Skills (`SKILL.md`)**, **Node.js**, **Python**, and **n8n** starter kits for calling [Northfield Software's 9 public Apify Actors](https://apify.com/northfield_software) — covering **live ATS career boards**, **UK & EU tech jobs**, **UK & Poland property yields**, **AutoTrader UK vehicles**, **Docling PDF-to-Markdown RAG extraction**, **US court opinion citations**, and **EAA / WCAG 2.2 accessibility audits**.
 
-> All Actors run on transparent **Pay-Per-Event (PPE)** billing on Apify Store with zero-proxy defaults, structured JSON/CSV/Excel outputs, and incremental delta monitoring (`STATE`).
+> All Actors run on transparent **Pay-Per-Event (PPE)** billing on Apify Store (`$5/mo` free Apify credit) with zero-proxy defaults, structured JSON/CSV/Excel outputs, and incremental delta monitoring (`STATE`).
 
 ---
 
-## Published Apify Actors
+## 9 Published Public Apify Actors (MCP & AI-Agent Ready)
 
 | Icon | Actor | Target Coverage | Pricing (PPE) | Default RAM | Apify Store |
 | :---: | :--- | :--- | :---: | :---: | :---: |
@@ -21,10 +22,23 @@ Production-ready **Node.js**, **Python**, and **n8n** starter kits for calling [
 | <img src="./assets/icons/autotrader-uk-vehicle-intelligence.jpg" width="36" alt="AutoTrader UK" /> | [**AutoTrader UK Vehicle Market Scraper**](https://apify.com/northfield_software/autotrader-uk-vehicle-intelligence) | `autotrader.co.uk` via `at-gateway` GraphQL/XHR, `/car-details` hydration, ULEZ & price-bracket partitioning | **`$2.50 / 1k`** (`$0.01` start) | 2048 MB | [![Try on Apify](https://img.shields.io/badge/Try%20on%20Apify-AutoTrader%20UK-00C261)](https://apify.com/northfield_software/autotrader-uk-vehicle-intelligence) |
 | <img src="./assets/icons/uk-eu-tech-jobs-intelligence.jpg" width="36" alt="UK & EU Tech Jobs" /> | [**UK & EU Tech Jobs Intelligence**](https://apify.com/northfield_software/uk-eu-tech-jobs-intelligence) | StepStone (DE/AT/BE), BuiltIn, RemoteOK & Reed.co.uk with cross-board deduplication & USD annualization | **`$1.00 / 1k`** (`$0.005` start) | 1024 MB | [![Try on Apify](https://img.shields.io/badge/Try%20on%20Apify-UK%20%26%20EU%20Tech%20Jobs-00C261)](https://apify.com/northfield_software/uk-eu-tech-jobs-intelligence) |
 | <img src="./assets/icons/uk-property-rental-intelligence.jpg" width="36" alt="UK Property Yield" /> | [**UK Property & Rental Yield Scraper**](https://apify.com/northfield_software/uk-property-rental-intelligence) | OnTheMarket, SpareRoom & OpenRent with `pw`→`pcm` normalization & 5-tier postcode gross yield | **`$1.50 / 1k`** (`$0.005` start) | 1024 MB | [![Try on Apify](https://img.shields.io/badge/Try%20on%20Apify-UK%20Property%20Yield-00C261)](https://apify.com/northfield_software/uk-property-rental-intelligence) |
+| <img src="./assets/icons/otodom-property-scraper.jpg" width="36" alt="Otodom.pl" /> | [**Otodom.pl Deep Property Scraper (Poland)**](https://apify.com/northfield_software/otodom-property-scraper) | Lossless price-band partitioning, `czynsz` + `cena za m²` normalization, GPS & developer/agency attribution | **`$1.50 / 1k`** (`$0.005` start) | 1024 MB | [![Try on Apify](https://img.shields.io/badge/Try%20on%20Apify-Otodom.pl-00C261)](https://apify.com/northfield_software/otodom-property-scraper) |
+| <img src="./assets/icons/docling-rag-document-extractor.png" width="36" alt="Docling RAG" /> | [**Docling RAG Document & Table Extractor**](https://apify.com/northfield_software/docling-rag-document-extractor) | IBM Docling + TableFormer layout-aware PDF/DOCX/Office to Markdown, tables & RAG chunks | **Pay-Per-Event** (`$0.005` start) | 4096 MB | [![Try on Apify](https://img.shields.io/badge/Try%20on%20Apify-Docling%20RAG-00C261)](https://apify.com/northfield_software/docling-rag-document-extractor) |
+| <img src="./assets/icons/us-court-opinions-citation-intelligence.png" width="36" alt="US Court Opinions" /> | [**US Court Opinions & Citation Intel**](https://apify.com/northfield_software/us-court-opinions-citation-intelligence) | SCOTUS, Federal Circuits & State Supreme opinions via Juriscraper + Eyecite legal citations | **`$1.50 / 1k`** | 1024 MB | [![Try on Apify](https://img.shields.io/badge/Try%20on%20Apify-Court%20Intel-00C261)](https://apify.com/northfield_software/us-court-opinions-citation-intelligence) |
+| <img src="./assets/icons/eaa-wcag-accessibility-crawler.png" width="36" alt="EAA WCAG" /> | [**EAA & WCAG 2.2 Accessibility Crawler**](https://apify.com/northfield_software/eaa-wcag-accessibility-crawler) | Multi-page Deque `axe-core` WCAG 2.2 AA & EN 301 549 audits with component deduplication | **Pay-Per-Event** (`$0.005` start) | 2048 MB | [![Try on Apify](https://img.shields.io/badge/Try%20on%20Apify-EAA%20WCAG-00C261)](https://apify.com/northfield_software/eaa-wcag-accessibility-crawler) |
 
-### Coming Soon
+---
 
-- **Otodom.pl Deep Property Scraper (Poland Real Estate)** — Lossless price-band partitioning, `czynsz` + `cena za m²` normalization, GPS coordinates, and developer/agency attribution (`$1.50 / 1k`).
+## 1-Command MCP & AI-Agent Skill Setup (Claude Code, Cursor, Windsurf, Antigravity)
+
+Connect all 9 public Actors directly to your AI coding agent via [Apify's official MCP server](https://github.com/apify/actors-mcp-server) using [`./mcp.json`](./mcp.json) or [`./SKILL.md`](./SKILL.md):
+
+```bash
+# Claude Code 1-command install (requires APIFY_TOKEN)
+bash ./mcp/claude-code-cli.sh
+```
+
+Or copy [`./mcp.json`](./mcp.json) / [`./mcp/cursor-mcp.json`](./mcp/cursor-mcp.json) into your Cursor, Windsurf, Claude Desktop, or Antigravity MCP config (`"northfield-apify"`). See [`./mcp/agensi-skill.json`](./mcp/agensi-skill.json) for Agensi.io skill packaging.
 
 ---
 
@@ -91,6 +105,8 @@ northfield-apify-actors/
 
 ---
 
-## Support & Feature Requests
-
-- Open an issue directly on any Actor's **Issues** tab on [Apify Store](https://apify.com/northfield_software), or open an issue in this repository for integration questions and starter-kit requests.
+## Northfield Software Ecosystem Links
+- **Official Platform & 27+ Live Products:** [northfieldsoftware.co.uk](https://northfieldsoftware.co.uk/products) (`https://northfieldsoftware.co.uk/llms.txt`)
+- **Shopify Packaging EPR (`PackLedger`):** [apps.shopify.com/packledger-5](https://apps.shopify.com/packledger-5)
+- **Stripe Affiliate Ledger (`PartnerLedger`):** [marketplace.stripe.com/apps/partnerledger](https://marketplace.stripe.com/apps/partnerledger)
+- **Support & Feature Requests:** Open an issue directly on any Actor's **Issues** tab on [Apify Store](https://apify.com/northfield_software), or open an issue in this repository for integration questions, MCP configs, and starter-kit requests.
