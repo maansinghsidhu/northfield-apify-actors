@@ -39,6 +39,7 @@ npx skills add maansinghsidhu/northfield-apify-actors
 
 Or connect directly to Northfield Software's **no-auth Streamable HTTP MCP server**:
 - **Remote MCP Endpoint:** `https://northfieldsoftware.co.uk/mcp` (alias: `https://northfieldsoftware.co.uk/api/mcp`)
+- **Glama MCP Connector Listing:** [![Northfield Software MCP connector](https://glama.ai/mcp/connectors/uk.co.northfieldsoftware/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/uk.co.northfieldsoftware/mcp)
 - **A2A Agent Card:** `https://northfieldsoftware.co.uk/.well-known/agent-card.json`
 
 Connect all 9 public Apify Actors directly to your AI coding agent via [Apify's official MCP server](https://github.com/apify/actors-mcp-server) using [`./mcp.json`](./mcp.json) or [`./SKILL.md`](./SKILL.md):
